@@ -21,9 +21,9 @@
 | T-14 | CD: GHCR multi-arch, self-hosted runner, deploy + smoke + автооткат | NFR-008 | Must | 3 | cp3 | Done |
 | T-15 | SAST, pip-audit, trivy, проверка OpenAPI в CI | NFR-010 | Must | 1 | cp3 | Done |
 | T-16 | JSON-логи, request_id, /metrics | NFR-005 | Must | 1 | cp4 | Done |
-| T-17 | Нагрузочный тест PERF-01/02 и отчёт | NFR-001, NFR-002 | Must | 1.5 | cp4 | Prog (прогон на стенде) |
-| T-18 | Backup/restore + пробное восстановление | NFR-007 | Must | 1 | cp4 | Prog (прогон на стенде) |
-| T-19 | Runbook, ПСИ с протоколом, CHANGELOG | все | Must | 2 | cp4 | Prog (протокол на стенде) |
+| T-17 | Нагрузочный тест PERF-01/02 и отчёт | NFR-001, NFR-002 | Must | 1.5 | cp4 | Done |
+| T-18 | Backup/restore + пробное восстановление | NFR-007 | Must | 1 | cp4 | Done |
+| T-19 | Runbook, ПСИ с протоколом, CHANGELOG | все | Must | 2 | cp4 | Prog (AT-007, откат) |
 | T-20 | Pitch deck, сценарий демо, резервная запись | — | Must | 3 | защита | Todo |
 | T-21 | US-005 настраиваемые пороги | US-005 | Should | 3 | после v1.0 | Todo |
 | T-22 | US-006 уведомления в Telegram | US-006 | Could | 3 | после v1.0 | Todo |
