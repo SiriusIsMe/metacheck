@@ -82,11 +82,11 @@ api/        openapi.json, requests.http                               .github/ C
 
 | Точка | Тег | Commit SHA | Что сдано | Демо / CI / проверки | Статус |
 |---|---|---|---|---|---|
-| КТ-1 | `cp1` | ⟨sha⟩ | brief, USM, stories, NFR, backlog, README | ⟨ссылка на тег⟩ | ⟨⟩ |
-| КТ-2 | `cp2` | ⟨sha⟩ | Архитектура, ADR, OpenAPI, каркас, Docker, CI | ⟨CI run⟩ | ⟨⟩ |
-| КТ-3 | `cp3` | ⟨sha⟩ | MVP (US-001…004), тесты, отчёт качества, CD, черновик ПСИ | ⟨CI run, deploy run⟩ | ⟨⟩ |
-| КТ-4 | `cp4` | ⟨sha⟩ | Релиз-кандидат: ПСИ с протоколом, отчёт НФТ, runbook, откат, backup/restore, пакет защиты | ⟨CI run, deploy run, rollback run⟩ | ⟨⟩ |
-| Защита | `v1.0.0` | ⟨sha⟩ | Pitch deck, live demo, резервная запись | ⟨⟩ | ⟨⟩ |
+| КТ-1 | `cp1` | `b6b4593cf4ae` | brief, USM, stories, NFR, backlog, README | [тег cp1](https://github.com/SiriusIsMe/metacheck/tree/cp1) | Готово |
+| КТ-2 | `cp2` | `3368b0b83bd6` | Архитектура, ADR, OpenAPI, каркас, Docker, CI | [CI/CD run](https://github.com/SiriusIsMe/metacheck/actions/runs/49546393591) | Готово |
+| КТ-3 | `cp3` | `3368b0b83bd6` | MVP (US-001…004), тесты, отчёт качества, CD, черновик ПСИ | [CI/CD + deploy](https://github.com/SiriusIsMe/metacheck/actions/runs/49546393591) | Готово |
+| КТ-4 | `cp4` | `2b4e11957c6c` | Релиз-кандидат: ПСИ с протоколом, отчёт НФТ, runbook, откат, backup/restore | [rollback](https://github.com/SiriusIsMe/metacheck/actions/runs/49565477687)) · [результаты НФТ](docs/quality/report.md) | Готово (кроме AT-007) |
+| Защита | `v1.0.0` | — | Pitch deck, live demo, резервная запись | — | В работе |
 
 Изменения между точками — в [CHANGELOG](CHANGELOG.md).
 
