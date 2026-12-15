@@ -1,0 +1,55 @@
+# Локальный запуск:   docker compose up --build
+# Тестовый стенд (CD): scripts/deploy.py подставляет APP_IMAGE из registry.
+name: metacheck
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-metacheck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metacheck}
+      POSTGRES_DB: ${POSTGRES_DB:-metacheck}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_BIND:-127.0.0.1:5432}:5432"   # только localhost: для тестов и psql; стенд CD — 5433
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+    restart: unless-stopped
+
+  migrate:
+    image: ${APP_IMAGE:-metacheck:dev}
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment: &app-env
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-metacheck}:${POSTGRES_PASSWORD:-metacheck}@db:5432/${POSTGRES_DB:-metacheck}
+      API_TOKENS: ${API_TOKENS:-dev-token:demo}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      APP_VERSION: ${APP_VERSION:-dev}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  app:
+    image: ${APP_IMAGE:-metacheck:dev}
+    build: .
+    environment: *app-env
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -1,0 +1,74 @@
+### Коллекция вызовов MetaCheck (VS Code REST Client / JetBrains HTTP Client)
+@base = http://localhost:8000
+@token = dev-token
+
+### Health
+GET {{base}}/health
+
+### Readiness
+GET {{base}}/ready
+
+### Создать набор
+# @name ds
+POST {{base}}/api/v1/datasets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name": "Каталог Zigzag (демо)"}
+
+### Загрузить версию 1
+# @name v1
+POST {{base}}/api/v1/datasets/{{ds.response.body.id}}/versions
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="catalog_v1.csv"
+Content-Type: text/csv
+
+< ../tests/data/catalog_v1.csv
+--B--
+
+### Статус проверки
+GET {{base}}/api/v1/runs/{{v1.response.body.run_id}}
+Authorization: Bearer {{token}}
+
+### Отчёт CSV
+GET {{base}}/api/v1/runs/{{v1.response.body.run_id}}/report?format=csv
+Authorization: Bearer {{token}}
+
+### Загрузить версию 2
+# @name v2
+POST {{base}}/api/v1/datasets/{{ds.response.body.id}}/versions
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="catalog_v2.csv"
+Content-Type: text/csv
+
+< ../tests/data/catalog_v2.csv
+--B--
+
+### Сравнение версии 2 с версией 1
+GET {{base}}/api/v1/versions/{{v2.response.body.id}}/diff
+Authorization: Bearer {{token}}
+
+### Ошибка: битый файл (ожидается 422 missing_columns)
+POST {{base}}/api/v1/datasets/{{ds.response.body.id}}/versions
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="bad.csv"
+Content-Type: text/csv
+
+sku,name
+A1,x
+--B--
+
+### Ошибка: без токена (ожидается 401)
+POST {{base}}/api/v1/datasets
+Content-Type: application/json
+
+{"name": "x"}

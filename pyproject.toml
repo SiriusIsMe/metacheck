@@ -1,0 +1,65 @@
+[project]
+name = "metacheck"
+version = "1.0.0"
+description = "Сервис проверки SEO-мета-тегов каталога интернет-магазина (RU/EN)"
+authors = [{ name = "Швайковский Сергей Алексеевич" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy>=2",
+    "psycopg[binary]",
+    "alembic",
+    "pydantic-settings",
+    "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "httpx", "ruff", "mypy"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "S"]
+ignore = ["B008"]  # FastAPI Depends() в аргументах по умолчанию — штатный приём
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # assert и фиктивные токены в тестах
+"scripts/**" = ["S310", "S603", "S607"]  # urllib/subprocess к локальному стенду — назначение скриптов
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+strict = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["alembic.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["db: тесты, которым нужен PostgreSQL (TEST_DATABASE_URL)"]
+
+[tool.coverage.run]
+source = ["src/metacheck"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
