@@ -73,8 +73,7 @@
 
 ### AT-009. Доставка и откат (раздел 12 регламента)
 1. Push в `main` → workflow `ci-cd`: все job зелёные, job `deploy` — `SMOKE PASS`, журнал `deploy-journal` содержит `deploy … success`.
-2. Workflow `rollback` (Run workflow) → `rollback … success`; `curl http://localhost:8080/health` → `version` = SHA предыдущей версии.
-3. Повторный push / re-run `deploy` возвращает текущую версию.
+2–3. rollback на предыдущую версию и обратно | 2-й deploy `39a8cd515af2` — success (18:33); workflow rollback → `/health` version `3368b0b83bd6`, журнал `rollback … success` (18:37:49); повторный rollback → version `39a8cd515af2` | PASS | `~/.metacheck-deploy/journal.jsonl`, Actions → rollback | — |
 
 ## 4. Протокол испытаний
 
@@ -98,8 +97,8 @@
 
 | | |
 |---|---|
-| Пройдено | 7 из 9 полностью (AT-001…AT-006, AT-008), AT-009 частично (деплой) |
-| Не пройдено / заблокировано | AT-007 и откат AT-009 — ⟨выполняются после PR #3⟩ |
+| Пройдено | 8 из 9: AT-001…AT-006, AT-008, AT-009 |
+| Не пройдено / заблокировано | AT-007 — ⟨запуск другим человеком, выполняется до защиты⟩ |
 | Исключения (WAIVED) | нет |
 | Оставшиеся риски | Один экземпляр `app` (ADR-003); стенд доступен при включённом ноутбуке (ADR-004) |
 | Решение | ⟨Релиз-кандидат готов после AT-007 и AT-009⟩ |
