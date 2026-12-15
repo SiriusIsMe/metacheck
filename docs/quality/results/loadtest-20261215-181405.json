@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-15T18:14:05+0400",
+  "url": "http://localhost:8080",
+  "rps_target": 20.0,
+  "duration_s": 60.0,
+  "requests": 1200,
+  "rps_actual": 20.0,
+  "error_rate": 0.0,
+  "p50_ms": 12.9,
+  "p95_ms": 15.5,
+  "p99_ms": 17.3,
+  "max_ms": 27.2,
+  "check_rows": 0,
+  "check_seconds": null,
+  "host": "Darwin x86_64, 8 CPU"
+}

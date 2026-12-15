@@ -6,12 +6,12 @@
 
 | Поле | Значение |
 |---|---|
-| Версия / commit | ⟨тег cp4⟩ / ⟨sha⟩ |
-| Образ | `ghcr.io/⟨owner⟩/metacheck:⟨sha12⟩` (digest ⟨…⟩), `postgres:16-alpine` |
-| Исполнитель | ⟨ФИО⟩ |
-| Дата | ⟨дата⟩ |
-| Среда | ⟨MacBook M1, macOS …, Docker Desktop …, 8 ГБ RAM⟩ — СТЕНД-1 |
-| Конфигурация | `.env` по `.env.example`: `API_TOKENS=dev-token:demo,other-token:other`, `MAX_UPLOAD_MB=5` (секреты не приводятся) |
+| Версия / commit | cp3 / `3368b0b83bd6` |
+| Образ | `ghcr.io/siriusisme/metacheck:3368b0b83bd6` (linux/arm64 на стенде), `postgres:16-alpine` |
+| Исполнитель | Швайковский С. А. |
+| Дата | 2026-12-15 |
+| Среда | СТЕНД-1: MacBook Air M1, 8 ГБ, macOS, Docker Desktop; compose-проект `metacheck-test`, порт 8080; развёрнут CD (run 49546393591) |
+| Конфигурация | Секреты окружения GitHub `test` (`TEST_POSTGRES_PASSWORD`, `TEST_API_TOKENS`, `TEST_SMOKE_TOKEN`) — значения не приводятся |
 | Зависимости | Внешних нет |
 
 ## 2. Подготовка
@@ -80,24 +80,26 @@
 
 | AT | Шаг | Ожидание | Факт | Статус | Доказательство | Дефект |
 |---|---|---|---|---|---|---|
-| AT-001 | 1–5 | см. выше | | ⟨PASS/FAIL/BLOCKED⟩ | ⟨лог/вывод⟩ | |
-| AT-002 | 1–3 | | | | | |
-| AT-003 | 1–3 | | | | | |
-| AT-004 | 1 | | | | | |
-| AT-005 | 1–2 | | | | | |
-| AT-006 | 1–5 | | | | | |
-| AT-007 | 1–2 | | | | | |
-| AT-008 | 1–4 | | | | | |
-| AT-009 | 1–3 | | | | | |
+| AT-001 | 1–5 | 201 / 202 / done 12+4 / 16 проблем / CSV | Стенд: `smoke.py --url :8080` → `SMOKE PASS: 16 проблем, сводка errors 12, warnings 4` (18:02); шаги 1–5 полностью — `test_at001_upload_and_report` | PASS | вывод smoke (2026-12-15 18:02); CI run 49546393591, junit.xml | — |
+| AT-002 | 1–3 | diff 4/12/2, R08 price | `test_at002_reupload_and_diff` | PASS (авто) | CI run 49546393591 | — |
+| AT-003 | 1–3 | 422 missing_columns, 413, версий не прибавилось | `test_at003_invalid_file`, `test_at003_file_too_large`, `test_upload_validation` | PASS (авто) | CI run 49546393591 | — |
+| AT-004 | 1 | 404 без данных | `test_at004_access_isolation` | PASS (авто) | CI | — |
+| AT-005 | 1–2 | 401 | Стенд: запрос с неверным токеном → `401 unauthorized` (smoke, 18:01); `test_at005_auth_required[*]` | PASS | вывод smoke; CI | — |
+| AT-006 | 1–3 | request_id в заголовке и логе; /metrics | Стенд: JSON-логи `app` содержат `request_id`, `route`, `status`, `duration_ms`; тело ошибки содержит `request_id` | PASS | `docker compose -p metacheck-test logs app` | — |
+| AT-006 | 4–5 | 503 при остановленной БД, затем 200 | `stop db` → `/ready` = `503 db_unavailable`; `start db` + 10 с → `200 ready` | PASS | вывод curl (2026-12-15 18:17) | — |
+| AT-007 | 1–2 | Запуск другим человеком ≤ 10 мин | ⟨исполнитель, ОС, время, результат⟩ | ⟨PASS/FAIL⟩ | ⟨скриншот SMOKE PASS⟩ | |
+| AT-008 | 1–4 | backup → TRUNCATE → restore ≤ 300 с, integrity OK | backup 0,5 с (5 / 5 / 5 / 27 064 строк); после TRUNCATE — 0; restore 0,5 с, `integrity OK` | PASS | вывод `scripts/backup.py` (2026-12-15 18:14–18:16) | — |
+| AT-009 | 1 | CI/CD зелёный, deploy + smoke | run 49546393591: CI, publish, deploy — success (после исправления окружения секретов) | PASS | Actions, артефакт `deploy-journal` | Первый deploy failed (401, пустые секреты) — исправлено, см. report.md §6 |
+| AT-009 | 2–3 | rollback на предыдущую версию и обратно | ⟨после второго деплоя (PR #3)⟩ | ⟨PASS/FAIL⟩ | ⟨run rollback⟩ | |
 
-**Пробный прогон основного сценария (cp3):** AT-001 и AT-002 автоматически выполняются тестами `tests/e2e/test_api.py::test_at001_upload_and_report` и `::test_at002_reupload_and_diff` в каждом CI-прогоне; ручной прогон на стенде — ⟨дата, результат⟩.
+**Пробный прогон основного сценария (cp3):** выполнен на стенде 2026-12-15 (smoke после CD и вручную) — PASS.
 
 ## 5. Заключение
 
 | | |
 |---|---|
-| Пройдено | ⟨N из 9⟩: ⟨список⟩ |
-| Не пройдено / заблокировано | ⟨…⟩ |
-| Исключения (WAIVED) | ⟨нет⟩ |
-| Оставшиеся риски | Однократный экземпляр `app` (ADR-003); стенд доступен при включённом ноутбуке (ADR-004) |
-| Решение | ⟨Релиз-кандидат готов / не готов⟩ |
+| Пройдено | 7 из 9 полностью (AT-001…AT-006, AT-008), AT-009 частично (деплой) |
+| Не пройдено / заблокировано | AT-007 и откат AT-009 — ⟨выполняются после PR #3⟩ |
+| Исключения (WAIVED) | нет |
+| Оставшиеся риски | Один экземпляр `app` (ADR-003); стенд доступен при включённом ноутбуке (ADR-004) |
+| Решение | ⟨Релиз-кандидат готов после AT-007 и AT-009⟩ |
