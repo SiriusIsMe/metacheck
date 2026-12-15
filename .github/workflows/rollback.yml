@@ -1,0 +1,25 @@
+# Ручной откат тестового стенда на предыдущую успешную версию.
+name: rollback
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  rollback:
+    runs-on: self-hosted
+    environment: test
+    concurrency: { group: deploy-test, cancel-in-progress: false }
+    env:
+      POSTGRES_PASSWORD: ${{ secrets.TEST_POSTGRES_PASSWORD }}
+      API_TOKENS: ${{ secrets.TEST_API_TOKENS }}
+      SMOKE_TOKEN: ${{ secrets.TEST_SMOKE_TOKEN }}
+      APP_PORT: "8080"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/deploy.py --rollback
