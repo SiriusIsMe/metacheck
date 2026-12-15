@@ -30,6 +30,5 @@ CI run 49546393591 = https://github.com/SiriusIsMe/metacheck/actions/runs/495463
 | NFR-009 | D-04 / job lint, test | CI run 49546393591 (ruff, mypy, coverage 99 % / domain 100 %) | PASS (CI) |
 | NFR-010 | D-04 / job security, image | CI run 49546393591 (gitleaks, bandit, pip-audit, trivy после триажа) | PASS (CI) |
 | CD | D-04 / deploy job, `scripts/deploy.py` | AT-009 шаг 1; run 49546393591, артефакт `deploy-journal` | PASS |
-| Откат | D-04 / workflow rollback, `deploy.py --rollback` | AT-009 шаги 2–3 | PLAN |
-
+| Откат | D-04 / workflow rollback, `deploy.py --rollback` | AT-009 шаги 2–3: 39a8cd515af2 → 3368b0b83bd6 → 39a8cd515af2, journal.jsonl | PASS |
 Обратная проверка: каждый тест в `tests/e2e` и `tests/integration` указан хотя бы в одной строке; тесты `tests/unit` покрывают правила R01–R09 и вспомогательные модули (NFR-005, NFR-009).
