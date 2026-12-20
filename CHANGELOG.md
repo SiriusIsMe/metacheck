@@ -2,6 +2,10 @@
 
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — SemVer. Теги контрольных точек: `cp1`…`cp4`, релиз — `v1.0.0`.
 
+## [Unreleased]
+### Изменено
+- README: явный порядок запуска (сначала Docker Desktop, затем `compose up`, smoke — после `service started`) — по замечанию из AT-007.
+
 ## [1.0.0-rc1] — cp4
 ### Добавлено
 - Нагрузочный тест `scripts/loadtest.py` (NFR-001, NFR-002) с сохранением сырых результатов.
