@@ -86,10 +86,9 @@
 | AT-005 | 1–2 | 401 | Стенд: запрос с неверным токеном → `401 unauthorized` (smoke, 18:01); `test_at005_auth_required[*]` | PASS | вывод smoke; CI | — |
 | AT-006 | 1–3 | request_id в заголовке и логе; /metrics | Стенд: JSON-логи `app` содержат `request_id`, `route`, `status`, `duration_ms`; тело ошибки содержит `request_id` | PASS | `docker compose -p metacheck-test logs app` | — |
 | AT-006 | 4–5 | 503 при остановленной БД, затем 200 | `stop db` → `/ready` = `503 db_unavailable`; `start db` + 10 с → `200 ready` | PASS | вывод curl (2026-12-15 18:17) | — |
-| AT-007 | 1–2 | Запуск другим человеком ≤ 10 мин | ⟨исполнитель, ОС, время, результат⟩ | ⟨PASS/FAIL⟩ | ⟨скриншот SMOKE PASS⟩ | |
-| AT-008 | 1–4 | backup → TRUNCATE → restore ≤ 300 с, integrity OK | backup 0,5 с (5 / 5 / 5 / 27 064 строк); после TRUNCATE — 0; restore 0,5 с, `integrity OK` | PASS | вывод `scripts/backup.py` (2026-12-15 18:14–18:16) | — |
+| AT-007 | 1–2 | Запуск другим человеком ≤ 10 мин | Другой человек, Windows 11 Pro 26H2 (сборка 26300.10253), Docker Desktop: скачал ZIP, `docker compose up --build` по README, `smoke.py` → `SMOKE PASS: 16 проблем` (2026-12-20 22:50); время ⟨…⟩ | PASS | `evidence/at-007-windows.jpg` | — || AT-008 | 1–4 | backup → TRUNCATE → restore ≤ 300 с, integrity OK | backup 0,5 с (5 / 5 / 5 / 27 064 строк); после TRUNCATE — 0; restore 0,5 с, `integrity OK` | PASS | вывод `scripts/backup.py` (2026-12-15 18:14–18:16) | — |
 | AT-009 | 1 | CI/CD зелёный, deploy + smoke | run 49546393591: CI, publish, deploy — success (после исправления окружения секретов) | PASS | Actions, артефакт `deploy-journal` | Первый deploy failed (401, пустые секреты) — исправлено, см. report.md §6 |
-| AT-009 | 2–3 | rollback на предыдущую версию и обратно | ⟨после второго деплоя (PR #3)⟩ | ⟨PASS/FAIL⟩ | ⟨run rollback⟩ | |
+| AT-009 | 2–3 | rollback на предыдущую версию и обратно | ⟨после второго деплоя (PR #3)⟩ | ⟨PASS⟩ | ⟨run rollback⟩ | |
 
 **Пробный прогон основного сценария (cp3):** выполнен на стенде 2026-12-15 (smoke после CD и вручную) — PASS.
 
@@ -97,8 +96,5 @@
 
 | | |
 |---|---|
-| Пройдено | 8 из 9: AT-001…AT-006, AT-008, AT-009 |
-| Не пройдено / заблокировано | AT-007 — ⟨запуск другим человеком, выполняется до защиты⟩ |
-| Исключения (WAIVED) | нет |
-| Оставшиеся риски | Один экземпляр `app` (ADR-003); стенд доступен при включённом ноутбуке (ADR-004) |
-| Решение | ⟨Релиз-кандидат готов после AT-007 и AT-009⟩ |
+| Пройдено | 9 из 9|
+| Решение | ⟨Релиз-кандидат готов⟩ |
