@@ -26,7 +26,7 @@ CI run 49546393591 = https://github.com/SiriusIsMe/metacheck/actions/runs/495463
 | NFR-005 | D-02 / api.observability | `test_json_formatter_*`, `test_metrics_render`, `test_ops_endpoints`, `test_at003_invalid_file`; AT-006 | PASS (CI) · ПСИ |
 | NFR-006 | upload_version, parse_catalog; D-03 limits | `test_at003_file_too_large`, `test_parse_row_limit`; `docker stats` под 20 rps: app 15 % CPU / 120 МБ | PASS |
 | NFR-007 | D-03 / том pgdata, `scripts/backup.py` | AT-008 — restore 0,5 с, integrity OK | PASS |
-| NFR-008 | D-03, D-04 / Dockerfile, compose, multi-arch | job `publish` (amd64+arm64); запуск на macOS arm64 — PASS; AT-007 (другой человек, Windows) | PLAN |
+| NFR-008 | D-03, D-04 / Dockerfile, compose, multi-arch | job `publish` (amd64+arm64); macOS arm64 — автор; Windows 11 x86_64 — AT-007 (другой человек) | PASS |
 | NFR-009 | D-04 / job lint, test | CI run 49546393591 (ruff, mypy, coverage 99 % / domain 100 %) | PASS (CI) |
 | NFR-010 | D-04 / job security, image | CI run 49546393591 (gitleaks, bandit, pip-audit, trivy после триажа) | PASS (CI) |
 | CD | D-04 / deploy job, `scripts/deploy.py` | AT-009 шаг 1; run 49546393591, артефакт `deploy-journal` | PASS |
