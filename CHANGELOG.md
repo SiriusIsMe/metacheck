@@ -2,7 +2,13 @@
 
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — SemVer. Теги контрольных точек: `cp1`…`cp4`, релиз — `v1.0.0`.
 
-## [Unreleased]
+## [1.0.0] — финальная защита
+### Изменено после КТ-4 (только документы, код сервиса не менялся)
+- README: явный порядок запуска (сначала Docker Desktop, smoke — после `service started`) — замечание из AT-007; заполнена таблица контрольных точек.
+- ПСИ: AT-007 (независимый запуск на Windows 11) и AT-009 (откат) — PASS; трассируемость и отчёт НФТ обновлены (NFR-008 — PASS).
+- Добавлены доказательство AT-007 (`docs/acceptance/evidence/at-007-windows.jpg`) и pitch deck (`docs/defense/pitch.pdf`).
+### Перепроверено
+- CI/CD зелёный на финальном коммите; деплой на стенд и smoke-тест — PASS.
 ### Изменено
 - README: явный порядок запуска (сначала Docker Desktop, затем `compose up`, smoke — после `service started`) — по замечанию из AT-007.
 
