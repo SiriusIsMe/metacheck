@@ -53,7 +53,7 @@
 | NFR-005 | request_id во всех логах и ответах; /metrics | JSON-логи с `request_id`, `route`, `status`, `duration_ms` (`docker compose logs app`); тело ошибки 503 содержит `request_id` | автотесты + логи стенда | протокол ПСИ AT-006 | PASS |
 | NFR-006 | 413 / 422 по лимитам; ≤ 1 vCPU / 512 МБ | автотесты зелёные; под нагрузкой 20 rps: `app` **15 % CPU, 120,5 МБ / 512 МБ (23,5 %)**, `db` **2 % CPU, 41,5 МБ / 512 МБ** | `docker stats --no-stream` во время повтора 20 rps / 60 с | `results/loadtest-20261215-181405.json` + вывод ниже | PASS |
 | NFR-007 | restore ≤ 5 мин, строки совпадают | backup **0,5 с** (279 587 байт); после `TRUNCATE` — 0 строк; restore **0,5 с**, **integrity OK** (5 / 5 / 5 / 27 064) | `backup.py backup` → `TRUNCATE` → `restore` | протокол ПСИ AT-008 | PASS |
-| NFR-008 | чистый checkout → одна команда; macOS arm64 и Windows | macOS arm64: `docker compose up --build` + smoke PASS (автор); стенд CD поднят из образа GHCR; Windows — ⟨AT-007⟩ | AT-007 | ⟨протокол AT-007⟩ | PLAN (запуск другим человеком) |
+| NFR-008 | чистый checkout → одна команда; macOS arm64 и Windows | macOS arm64 (автор) и Windows 11 Pro x86_64 (другой человек, по README без помощи) — `SMOKE PASS` | AT-007 | `docs/acceptance/evidence/at-007-windows.jpg` | PASS |
 | NFR-009 | см. §2 | выполнено | CI | §2 | PASS |
 | NFR-010 | см. §2 | выполнено после триажа trivy | CI | §2 | PASS |
 
