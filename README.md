@@ -12,14 +12,29 @@
 
 ## Быстрый старт
 
-Нужны **Docker Desktop** (macOS arm64/x86_64 или Windows) и **Git**. Python на хосте нужен только для скриптов (`smoke`, `backup`, `loadtest`).
+1. **Запустите Docker Desktop** и дождитесь статуса *Engine running* (иконка кита в трее / строке меню). Без запущенного Docker команды ниже завершатся ошибкой.
 
+2. В терминале, в папке проекта:
 ```bash
-git clone <url-репозитория> metacheck && cd metacheck
+git clone https://github.com/SiriusIsMe/metacheck.git && cd metacheck
 cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env
 docker compose up --build       # БД → миграции → сервис на http://localhost:8000
 ```
 
+3. Дождитесь в логе строки `service started`. Окно не закрывайте.
+
+4. Во **втором** терминале, в той же папке, проверьте работу:
+```bash
+python3 scripts/smoke.py --url http://localhost:8000 --token dev-token   # Windows: python
+```
+
+Ожидается `SMOKE PASS`.
+
+```bash
+git clone https://github.com/SiriusIsMe/metacheck.git && cd metacheck
+cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env
+docker compose up --build       # БД → миграции → сервис на http://localhost:8000
+```
 Проверка (во втором терминале):
 
 ```bash
@@ -35,6 +50,7 @@ python3 scripts/smoke.py --url http://localhost:8000 --token dev-token   # Windo
 ## Разработка и тесты
 
 ```bash
+# python версии 3.12+
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 docker compose up -d db                                # PostgreSQL на 127.0.0.1:5432
@@ -85,8 +101,7 @@ api/        openapi.json, requests.http                               .github/ C
 | КТ-1 | `cp1` | `b6b4593cf4ae` | brief, USM, stories, NFR, backlog, README | [тег cp1](https://github.com/SiriusIsMe/metacheck/tree/cp1) | Готово |
 | КТ-2 | `cp2` | `3368b0b83bd6` | Архитектура, ADR, OpenAPI, каркас, Docker, CI | [CI/CD run](https://github.com/SiriusIsMe/metacheck/actions/runs/49546393591) | Готово |
 | КТ-3 | `cp3` | `3368b0b83bd6` | MVP (US-001…004), тесты, отчёт качества, CD, черновик ПСИ | [CI/CD + deploy](https://github.com/SiriusIsMe/metacheck/actions/runs/49546393591) | Готово |
-| КТ-4 | `cp4` | `2b4e11957c6c` | Релиз-кандидат: ПСИ с протоколом, отчёт НФТ, runbook, откат, backup/restore | [rollback](https://github.com/SiriusIsMe/metacheck/actions/runs/49565477687)) · [результаты НФТ](docs/quality/report.md) | Готово (кроме AT-007) |
-| Защита | `v1.0.0` | — | Pitch deck, live demo, резервная запись | — | В работе |
+| КТ-4 | `cp4` | `2b4e11957c6c` | Релиз-кандидат: ПСИ с протоколом, отчёт НФТ, runbook, откат, backup/restore, независимый запуск на Windows | [rollback](https://github.com/SiriusIsMe/metacheck/actions/runs/49565477687) · [результаты НФТ](docs/quality/report.md) · [AT-007](docs/acceptance/evidence/at-007-windows.jpg) | Готово |
 
 Изменения между точками — в [CHANGELOG](CHANGELOG.md).
 
@@ -100,8 +115,10 @@ api/        openapi.json, requests.http                               .github/ C
 | `app/`, `infra/`, `api/` | Швайковский С. А. | integration + e2e тесты | 100 % |
 | CI/CD, скрипты эксплуатации | Швайковский С. А. | зелёный pipeline, AT-008, AT-009 | 100 % |
 | ПСИ, runbook, отчёт качества | Швайковский С. А. | протокол ПСИ | 100 % |
+| Независимый запуск (AT-007, Windows 11) | Внешний исполнитель по README | Скриншот `SMOKE PASS`, протокол ПСИ | проверка, без изменений кода |
 
-**Использование AI.** При разработке использовался ассистент Claude (генерация черновиков кода, тестов и документов). Весь сгенерированный материал прочитан, проверен запуском тестов и при необходимости переработан автором;
+
+**Использование AI.** При разработке использовался ассистент Claude (генерация черновиков кода, тестов и документов). Весь сгенерированный материал прочитан, проверен запуском тестов и при необходимости переработан автором.
 
 ## Известные ограничения
 
