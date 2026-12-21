@@ -20,6 +20,7 @@ from fastapi import (
 )
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
 from metacheck.api import schemas
 from metacheck.api.observability import Metrics, request_id_var
 from metacheck.app.services import CheckService
@@ -68,6 +69,7 @@ def current_owner(
     if owner is None:
         raise HTTPException(status_code=401, detail="Нужен заголовок Authorization: Bearer")
     return owner
+
 
 Owner = Annotated[str, Depends(current_owner)]
 Service = Annotated[CheckService, Depends(get_service)]
