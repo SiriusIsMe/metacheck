@@ -69,6 +69,7 @@ def current_owner(
         raise HTTPException(status_code=401, detail="Нужен заголовок Authorization: Bearer")
     return owner
 
+
 Owner = Annotated[str, Depends(current_owner)]
 Service = Annotated[CheckService, Depends(get_service)]
 
