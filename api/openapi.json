@@ -78,33 +78,15 @@
         ],
         "summary": "Создать набор данных (каталог), в который загружаются версии",
         "operationId": "create_dataset_api_v1_datasets_post",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DatasetCreate"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -137,7 +119,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/api/v1/datasets/{dataset_id}": {
@@ -147,6 +134,11 @@
         ],
         "summary": "Get Dataset",
         "operationId": "get_dataset_api_v1_datasets__dataset_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "dataset_id",
@@ -155,22 +147,6 @@
             "schema": {
               "type": "string",
               "title": "Dataset Id"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
             }
           }
         ],
@@ -225,6 +201,11 @@
         ],
         "summary": "Загрузить CSV (новую версию) и запустить проверку",
         "operationId": "upload_version_api_v1_datasets__dataset_id__versions_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "dataset_id",
@@ -233,22 +214,6 @@
             "schema": {
               "type": "string",
               "title": "Dataset Id"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
             }
           }
         ],
@@ -323,6 +288,11 @@
         ],
         "summary": "Статус проверки и сводка",
         "operationId": "get_run_api_v1_runs__run_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "run_id",
@@ -331,22 +301,6 @@
             "schema": {
               "type": "string",
               "title": "Run Id"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
             }
           }
         ],
@@ -401,6 +355,11 @@
         ],
         "summary": "Отчёт с проблемами по строкам",
         "operationId": "get_report_api_v1_runs__run_id__report_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "run_id",
@@ -423,22 +382,6 @@
               "type": "string",
               "default": "json",
               "title": "Format"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
             }
           }
         ],
@@ -504,6 +447,11 @@
         ],
         "summary": "Сравнение с предыдущей версией: исправлено / осталось / новое",
         "operationId": "get_diff_api_v1_versions__version_id__diff_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "version_id",
@@ -512,22 +460,6 @@
             "schema": {
               "type": "string",
               "title": "Version Id"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
             }
           }
         ],
@@ -996,6 +928,13 @@
           "created_at"
         ],
         "title": "VersionOut"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "API-токен из API_TOKENS (без слова Bearer)",
+        "scheme": "bearer"
       }
     }
   }

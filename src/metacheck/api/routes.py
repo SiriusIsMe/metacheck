@@ -12,7 +12,6 @@ from fastapi import (
     BackgroundTasks,
     Depends,
     File,
-    Header,
     HTTPException,
     Query,
     Request,
@@ -20,7 +19,7 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.responses import JSONResponse, PlainTextResponse
-
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from metacheck.api import schemas
 from metacheck.api.observability import Metrics, request_id_var
 from metacheck.app.services import CheckService
@@ -53,15 +52,22 @@ def get_settings_dep(request: Request) -> Settings:
     return settings
 
 
-def current_owner(request: Request, authorization: Annotated[str | None, Header()] = None) -> str:
+bearer_scheme = HTTPBearer(
+    auto_error=False, description="API-токен из API_TOKENS (без слова Bearer)"
+)
+
+
+def current_owner(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)] = None,
+) -> str:
     """Bearer-токен -> владелец. Токены задаются в API_TOKENS (NFR-003)."""
-    scheme, _, token = (authorization or "").partition(" ")
+    token = credentials.credentials if credentials else ""
     tokens: dict[str, str] = request.app.state.tokens
-    owner = tokens.get(token) if scheme.lower() == "bearer" else None
+    owner = tokens.get(token)
     if owner is None:
         raise HTTPException(status_code=401, detail="Нужен заголовок Authorization: Bearer")
     return owner
-
 
 Owner = Annotated[str, Depends(current_owner)]
 Service = Annotated[CheckService, Depends(get_service)]
