@@ -20,6 +20,7 @@ from fastapi import (
 )
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
 from metacheck.api import schemas
 from metacheck.api.observability import Metrics, request_id_var
 from metacheck.app.services import CheckService
